@@ -3,147 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Garantia Digital - Juliano Celulares</title>
+    <title>Juliano Celulares - Garantia Digital</title>
     <style>
-        :root { --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --accent: #0071e3; --gray: #86868b; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
-        .container { background: var(--card); width: 100%; max-width: 420px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 30px; box-sizing: border-box; }
-        
-        /* Estilo Formulário (O que você vê) */
-        .admin-box { border-bottom: 1px solid #e5e5e5; margin-bottom: 20px; padding-bottom: 20px; }
+        :root { --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --accent: #0071e3; --gray: #86868b; --success: #28a745; }
+        body { font-family: -apple-system, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+        .container { background: var(--card); width: 100%; max-width: 420px; border-radius: 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.1); padding: 30px; align-self: center; }
         h2 { font-size: 22px; font-weight: 600; text-align: center; margin-bottom: 25px; }
-        label { font-size: 12px; font-weight: 600; color: var(--gray); text-transform: uppercase; margin-bottom: 5px; display: block; }
-        input, textarea { width: 100%; border: 1px solid #d2d2d7; border-radius: 8px; padding: 12px; margin-bottom: 15px; font-size: 16px; box-sizing: border-box; transition: 0.2s; }
-        input:focus { border-color: var(--accent); outline: none; }
-        button { width: 100%; background: var(--accent); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; }
-        button:hover { opacity: 0.9; }
-
-        /* Estilo Termo (O que o cliente vê) */
-        .data-display { margin-bottom: 20px; }
-        .data-label { color: var(--gray); font-size: 13px; margin-bottom: 2px; }
-        .data-value { font-size: 17px; font-weight: 500; margin-bottom: 15px; }
+        label { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; margin-bottom: 4px; display: block; }
+        input, textarea { width: 100%; border: 1px solid #d2d2d7; border-radius: 10px; padding: 12px; margin-bottom: 15px; font-size: 16px; box-sizing: border-box; }
         
-        .timer-card { background: #fbfbfd; border: 1px solid #e5e5e5; border-radius: 14px; padding: 20px; text-align: center; margin: 25px 0; }
-        #timer { font-size: 28px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-        .timer-subtitle { font-size: 11px; color: var(--gray); text-transform: uppercase; margin-top: 5px; }
+        /* Botões */
+        .btn-whatsapp { width: 100%; background: var(--success); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-whatsapp:hover { opacity: 0.9; transform: scale(0.98); }
 
-        .footer { text-align: center; font-size: 13px; color: var(--gray); line-height: 1.5; border-top: 1px solid #e5e5e5; padding-top: 20px; }
-        #shareSection { display: none; background: #eef7ff; padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center; border: 1px solid #cce5ff; }
-        #linkUrl { font-size: 11px; word-break: break-all; color: var(--accent); margin: 10px 0; display: block; }
+        /* Estilo da Visualização do Cliente */
+        .data-box { margin-bottom: 18px; }
+        .val { font-size: 17px; font-weight: 500; }
+        .timer-card { background: #fbfbfd; border: 1px solid #e5e5e5; border-radius: 16px; padding: 25px; text-align: center; margin: 25px 0; }
+        #timer { font-size: 32px; font-weight: 700; color: var(--text); letter-spacing: -1px; }
+        
+        .footer { text-align: center; font-size: 13px; color: var(--gray); line-height: 1.5; border-top: 1px solid #eee; padding-top: 20px; margin-top: 20px; }
+        #formArea, #viewArea { display: none; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div id="formArea">
-        <h2>Novo Termo</h2>
+    <div id="formArea" style="display:block;">
+        <h2>Nova Garantia</h2>
         <label>Nome do Cliente</label>
         <input type="text" id="nome" placeholder="Ex: João da Silva">
         
-        <label>Telefone</label>
-        <input type="text" id="tel" placeholder="(11) 99999-0000">
+        <label>WhatsApp do Cliente</label>
+        <input type="text" id="tel" placeholder="Ex: 11960002405">
         
-        <label>Serviço Efetuado</label>
-        <textarea id="servico" rows="2" placeholder="Ex: Troca de Tela iPhone 13"></textarea>
+        <label>Serviço Realizado</label>
+        <textarea id="servico" rows="2" placeholder="Ex: Troca de Tela iPhone 11"></textarea>
         
         <label>Data de Início</label>
         <input type="date" id="dataInicio">
 
-        <button onclick="gerarTermo()">Gerar Termo Digital</button>
-
-        <div id="shareSection">
-            <span style="font-weight:bold; font-size: 14px;">Link Pronto!</span>
-            <code id="linkUrl"></code>
-            <button onclick="copiarLink()" style="padding: 8px; background: #34c759; font-size: 14px;">Copiar Link para WhatsApp</button>
-        </div>
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+            ENVIAR PARA WHATSAPP
+        </button>
+        <p style="font-size: 11px; color: #999; text-align: center; margin-top: 10px;">Preencha e envie para gerar o link curto do cliente.</p>
     </div>
 
-    <div id="viewArea" style="display:none;">
-        <h2 style="margin-bottom: 10px;">Garantia de Serviço</h2>
-        <p style="text-align:center; font-size:14px; color:var(--gray); margin-bottom:30px;">Protocolo Digital de Manutenção</p>
+    <div id="viewArea">
+        <h2 style="margin-bottom: 5px;">Garantia Digital</h2>
+        <p style="text-align:center; font-size:13px; color:var(--gray); margin-bottom:30px;">Juliano Manutenção de Celulares</p>
 
-        <div class="data-display">
-            <div class="data-label">CLIENTE</div>
-            <div class="data-value" id="vCli"></div>
-            
-            <div class="data-label">SERVIÇO REALIZADO</div>
-            <div class="data-value" id="vServ"></div>
-            
-            <div class="data-label">INÍCIO DA GARANTIA</div>
-            <div class="data-value" id="vData"></div>
+        <div class="data-box">
+            <label>Cliente</label>
+            <div class="val" id="vCli"></div>
+        </div>
+        <div class="data-box">
+            <label>Aparelho / Serviço</label>
+            <div class="val" id="vServ"></div>
+        </div>
+        <div class="data-box">
+            <label>Início da Garantia</label>
+            <div class="val" id="vData"></div>
         </div>
 
         <div class="timer-card">
-            <div class="timer-subtitle">A Garantia Expira em:</div>
-            <div id="timer">00d 00h 00m 00s</div>
+            <label style="margin-bottom:10px">Tempo Restante</label>
+            <div id="timer">--d --h --m --s</div>
         </div>
 
         <div class="footer">
-            <strong>JULIANO - MANUTENÇÃO DE CELULARES</strong><br>
-            (11) 96000-2405<br>
-            Rua Joaquim Antônio, 18 - Residencial Parque dos Sinos<br>
+            <strong>JULIANO - MANUTENÇÃO</strong><br>
+            Cel: (11) 96000-2405<br>
+            Rua Joaquim Antônio, 18 - Res. Parque dos Sinos<br>
             Jacareí - SP
         </div>
     </div>
 </div>
 
 <script>
-    function gerarTermo() {
-        const dados = {
-            n: document.getElementById('nome').value,
-            t: document.getElementById('tel').value,
-            s: document.getElementById('servico').value,
-            d: document.getElementById('dataInicio').value
-        };
-        
-        if(!dados.n || !dados.d) return alert("Preencha o nome e a data!");
+    // IMPORTANTE: COLOQUE SEU LINK DO GITHUB ABAIXO
+    const SEU_LINK_GITHUB = "https://github.com/ssheternals-netizen/GARANTIA/edit/main/index.html"; 
 
+    function enviarWhatsApp() {
+        const n = document.getElementById('nome').value;
+        const t = document.getElementById('tel').value;
+        const s = document.getElementById('servico').value;
+        const d = document.getElementById('dataInicio').value;
+        
+        if(!n || !d || !t) return alert("Preencha Nome, Telefone e Data!");
+
+        const dados = { n, t, s, d };
         const token = btoa(unescape(encodeURIComponent(JSON.stringify(dados))));
-        const link = window.location.href.split('?')[0] + '?t=' + token;
-        
-        document.getElementById('linkUrl').innerText = link;
-        document.getElementById('shareSection').style.display = 'block';
-    }
+        const linkFinal = SEU_LINK_GITHUB + "?t=" + token;
 
-    function copiarLink() {
-        const url = document.getElementById('linkUrl').innerText;
-        navigator.clipboard.writeText(url);
-        alert("Link copiado com sucesso!");
+        const msg = `Olá *${n}*!%0A%0AAqui é o *Juliano Celulares*. Segue o termo e o cronômetro da sua garantia de 90 dias referente ao serviço: *${s}*.%0A%0A Clique para visualizar:%0A${linkFinal}`;
+        
+        const numLimpo = t.replace(/\D/g,'');
+        window.open(`https://api.whatsapp.com/send?phone=55${numLimpo}&text=${msg}`, '_blank');
     }
 
     window.onload = function() {
         const params = new URLSearchParams(window.location.search);
-        const token = params.get('t');
+        const t = params.get('t');
 
-        if(token) {
+        if(t) {
             document.getElementById('formArea').style.display = 'none';
             document.getElementById('viewArea').style.display = 'block';
             
-            const dados = JSON.parse(decodeURIComponent(escape(atob(token))));
-            
+            const dados = JSON.parse(decodeURIComponent(escape(atob(t))));
             document.getElementById('vCli').innerText = dados.n;
             document.getElementById('vServ').innerText = dados.s;
             document.getElementById('vData').innerText = dados.d.split('-').reverse().join('/');
 
-            // Cálculo 90 dias
             const dataFim = new Date(dados.d);
             dataFim.setDate(dataFim.getDate() + 90);
             dataFim.setHours(23, 59, 59);
 
-            const contagem = setInterval(function() {
-                const agora = new Date().getTime();
-                const dist = dataFim - agora;
-
+            setInterval(() => {
+                const dist = dataFim - new Date().getTime();
                 if (dist < 0) {
-                    clearInterval(contagem);
                     document.getElementById("timer").innerHTML = "EXPIRADA";
                     document.getElementById("timer").style.color = "#ff3b30";
                 } else {
-                    const d = Math.floor(dist / 86400000);
-                    const h = Math.floor((dist % 86400000) / 3600000);
-                    const m = Math.floor((dist % 3600000) / 60000);
-                    const s = Math.floor((dist % 60000) / 1000);
-                    document.getElementById("timer").innerHTML = d + "d " + h + "h " + m + "m " + s + "s";
+                    const dias = Math.floor(dist / 86400000);
+                    const horas = Math.floor((dist % 86400000) / 3600000);
+                    const mins = Math.floor((dist % 3600000) / 60000);
+                    const segs = Math.floor((dist % 60000) / 1000);
+                    document.getElementById("timer").innerHTML = `${dias}d ${horas}h ${mins}m ${segs}s`;
                 }
             }, 1000);
         }
