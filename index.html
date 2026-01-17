@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juliano Celulares - Garantia Digital</title>
+    <title>Garantia Digital - Juliano Celulares</title>
     <style>
         :root { --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --accent: #0071e3; --gray: #86868b; --success: #28a745; }
         body { font-family: -apple-system, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
@@ -11,17 +11,11 @@
         h2 { font-size: 22px; font-weight: 600; text-align: center; margin-bottom: 25px; }
         label { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; margin-bottom: 4px; display: block; }
         input, textarea { width: 100%; border: 1px solid #d2d2d7; border-radius: 10px; padding: 12px; margin-bottom: 15px; font-size: 16px; box-sizing: border-box; }
-        
-        /* Botões */
-        .btn-whatsapp { width: 100%; background: var(--success); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .btn-whatsapp:hover { opacity: 0.9; transform: scale(0.98); }
-
-        /* Estilo da Visualização do Cliente */
-        .data-box { margin-bottom: 18px; }
+        .btn-whatsapp { width: 100%; background: var(--success); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .data-box { margin-bottom: 18px; text-align: left; }
         .val { font-size: 17px; font-weight: 500; }
         .timer-card { background: #fbfbfd; border: 1px solid #e5e5e5; border-radius: 16px; padding: 25px; text-align: center; margin: 25px 0; }
-        #timer { font-size: 32px; font-weight: 700; color: var(--text); letter-spacing: -1px; }
-        
+        #timer { font-size: 32px; font-weight: 700; color: #d70015; letter-spacing: -1px; }
         .footer { text-align: center; font-size: 13px; color: var(--gray); line-height: 1.5; border-top: 1px solid #eee; padding-top: 20px; margin-top: 20px; }
         #formArea, #viewArea { display: none; }
     </style>
@@ -32,58 +26,32 @@
     <div id="formArea" style="display:block;">
         <h2>Nova Garantia</h2>
         <label>Nome do Cliente</label>
-        <input type="text" id="nome" placeholder="Ex: João da Silva">
-        
-        <label>WhatsApp do Cliente</label>
+        <input type="text" id="nome" placeholder="Nome completo">
+        <label>WhatsApp (DDD + Número)</label>
         <input type="text" id="tel" placeholder="Ex: 11960002405">
-        
         <label>Serviço Realizado</label>
         <textarea id="servico" rows="2" placeholder="Ex: Troca de Tela iPhone 11"></textarea>
-        
         <label>Data de Início</label>
         <input type="date" id="dataInicio">
-
-        <button class="btn-whatsapp" onclick="enviarWhatsApp()">
-            ENVIAR PARA WHATSAPP
-        </button>
-        <p style="font-size: 11px; color: #999; text-align: center; margin-top: 10px;">Preencha e envie para gerar o link curto do cliente.</p>
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">GERAR E ENVIAR WHATSAPP</button>
     </div>
 
     <div id="viewArea">
         <h2 style="margin-bottom: 5px;">Garantia Digital</h2>
         <p style="text-align:center; font-size:13px; color:var(--gray); margin-bottom:30px;">Juliano Manutenção de Celulares</p>
-
-        <div class="data-box">
-            <label>Cliente</label>
-            <div class="val" id="vCli"></div>
-        </div>
-        <div class="data-box">
-            <label>Aparelho / Serviço</label>
-            <div class="val" id="vServ"></div>
-        </div>
-        <div class="data-box">
-            <label>Início da Garantia</label>
-            <div class="val" id="vData"></div>
-        </div>
-
-        <div class="timer-card">
-            <label style="margin-bottom:10px">Tempo Restante</label>
-            <div id="timer">--d --h --m --s</div>
-        </div>
-
+        <div class="data-box"><label>Cliente</label><div class="val" id="vCli"></div></div>
+        <div class="data-box"><label>Serviço</label><div class="val" id="vServ"></div></div>
+        <div class="data-box"><label>Data de Início</label><div class="val" id="vData"></div></div>
+        <div class="timer-card"><label>A Garantia Expira em:</label><div id="timer">--d --h --m --s</div></div>
         <div class="footer">
             <strong>JULIANO - MANUTENÇÃO</strong><br>
-            Cel: (11) 96000-2405<br>
-            Rua Joaquim Antônio, 18 - Res. Parque dos Sinos<br>
-            Jacareí - SP
+            (11) 96000-2405<br>
+            Rua Joaquim Antônio, 18 - Res. Parque dos Sinos - Jacareí/SP
         </div>
     </div>
 </div>
 
 <script>
-    // IMPORTANTE: COLOQUE SEU LINK DO GITHUB ABAIXO
-    const SEU_LINK_GITHUB = "https://github.com/ssheternals-netizen/GARANTIA/edit/main/index.html"; 
-
     function enviarWhatsApp() {
         const n = document.getElementById('nome').value;
         const t = document.getElementById('tel').value;
@@ -92,11 +60,15 @@
         
         if(!n || !d || !t) return alert("Preencha Nome, Telefone e Data!");
 
+        // CRIA OS DADOS DO CLIENTE
         const dados = { n, t, s, d };
         const token = btoa(unescape(encodeURIComponent(JSON.stringify(dados))));
-        const linkFinal = SEU_LINK_GITHUB + "?t=" + token;
+        
+        // PEGA O LINK ATUAL DA PÁGINA AUTOMATICAMENTE
+        const linkBase = window.location.href.split('?')[0];
+        const linkFinal = linkBase + "?t=" + token;
 
-        const msg = `Olá *${n}*!%0A%0AAqui é o *Juliano Celulares*. Segue o termo e o cronômetro da sua garantia de 90 dias referente ao serviço: *${s}*.%0A%0A Clique para visualizar:%0A${linkFinal}`;
+        const msg = `Olá *${n}*! Aqui é o *Juliano Celulares*. Segue o link da sua Garantia Digital de 90 dias referente ao serviço: *${s}*:%0A%0A${linkFinal}`;
         
         const numLimpo = t.replace(/\D/g,'');
         window.open(`https://api.whatsapp.com/send?phone=55${numLimpo}&text=${msg}`, '_blank');
@@ -110,31 +82,30 @@
             document.getElementById('formArea').style.display = 'none';
             document.getElementById('viewArea').style.display = 'block';
             
-            const dados = JSON.parse(decodeURIComponent(escape(atob(t))));
-            document.getElementById('vCli').innerText = dados.n;
-            document.getElementById('vServ').innerText = dados.s;
-            document.getElementById('vData').innerText = dados.d.split('-').reverse().join('/');
+            try {
+                const dados = JSON.parse(decodeURIComponent(escape(atob(t))));
+                document.getElementById('vCli').innerText = dados.n;
+                document.getElementById('vServ').innerText = dados.s;
+                document.getElementById('vData').innerText = dados.d.split('-').reverse().join('/');
 
-            const dataFim = new Date(dados.d);
-            dataFim.setDate(dataFim.getDate() + 90);
-            dataFim.setHours(23, 59, 59);
+                const dataFim = new Date(dados.d + "T00:00:00");
+                dataFim.setDate(dataFim.getDate() + 90);
 
-            setInterval(() => {
-                const dist = dataFim - new Date().getTime();
-                if (dist < 0) {
-                    document.getElementById("timer").innerHTML = "EXPIRADA";
-                    document.getElementById("timer").style.color = "#ff3b30";
-                } else {
-                    const dias = Math.floor(dist / 86400000);
-                    const horas = Math.floor((dist % 86400000) / 3600000);
-                    const mins = Math.floor((dist % 3600000) / 60000);
-                    const segs = Math.floor((dist % 60000) / 1000);
-                    document.getElementById("timer").innerHTML = `${dias}d ${horas}h ${mins}m ${segs}s`;
-                }
-            }, 1000);
+                setInterval(() => {
+                    const dist = dataFim - new Date();
+                    if (dist < 0) {
+                        document.getElementById("timer").innerHTML = "EXPIRADA";
+                    } else {
+                        const dias = Math.floor(dist / 86400000);
+                        const horas = Math.floor((dist % 86400000) / 3600000);
+                        const mins = Math.floor((dist % 3600000) / 60000);
+                        const segs = Math.floor((dist % 60000) / 1000);
+                        document.getElementById("timer").innerHTML = `${dias}d ${horas}h ${mins}m ${segs}s`;
+                    }
+                }, 1000);
+            } catch(e) { console.error("Erro ao ler dados"); }
         }
     }
 </script>
-
 </body>
 </html>
